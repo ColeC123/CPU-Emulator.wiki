@@ -4,7 +4,7 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 
 **Registers: 5 bits**
 
-**Memory Address: 22 bits**
+**Memory Addresses: 22 bits**
 
 **When an instruction includes two registers, the same register can be used in both places if that is desired, such as adding a register to itself**
 
