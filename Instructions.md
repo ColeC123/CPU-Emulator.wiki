@@ -1,3 +1,5 @@
+Registers have an associated binary number with them, and they are 5 bits long. Their associated numbers are used as an index in an array in the actual code implementation of the CPU emulator. This enables efficient modification of the registers. Below are the available registers to be accessed.
+
 *Note: The following register purposes are conventions based on real computers. They have predefined
 purposes, but can in general be used with any of the operations pertaining to the registers.
 
@@ -36,3 +38,9 @@ r7 = 01110
 r8 = 01111
 
 rip = 10000 = instruction pointer (stores the next instruction to be executed. Can also be used for relative addressing. Should not be modified directly)
+
+<dl>
+    <tr>
+        <th>test</th>
+    </tr>
+</dl>
