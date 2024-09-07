@@ -4,4 +4,4 @@ The rsp register points to the last item pushed onto the stack, meaning that it 
 
 ## The push/pop Instruction
 
-The binary value for the push/pop instruction as well as the layout can be found on the Instruction Set page. When the push instruction is defined, rsp is decremented by one, and the memory address that rsp now points to will store the value contained by the specified register in the instruction. When the pop instruction is selected, the value contained in the memory that rsp points to is moved into the specified register, and then rsp is incremented by one. 
+The binary value for the push/pop instruction as well as the layout can be found on the [Instruction Set page](https://github.com/ColeC123/CompilerTest/wiki/Instruction-Set). When the push instruction is defined, rsp is decremented by one, and the memory address that rsp now points to will store the value contained by the specified register in the instruction. When the pop instruction is selected, the value contained in the memory that rsp points to is moved into the specified register, and then rsp is incremented by one. 
