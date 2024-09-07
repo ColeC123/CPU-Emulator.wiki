@@ -1,0 +1,11 @@
+## The Binary Format
+
+When writing binary to be used with this CPU emulator, each [instruction](https://github.com/ColeC123/CPU-Emulator/wiki/Instruction-Set) must be 32 bits long, which means writing out 32 1s and 0s into a text file. Comments can be added to the textfiles by adding a semicolon, as anything else on that line after the semicolon will be ignored when loading the program into memory. Currently, the program loads the binary into memory in order that it appears in the text file, with the first line of the program being loaded into the 0th index of the memory array. This means that if you are using the line numbers to the left of the text file to determine what address to jump to, one should be subtracted from that number since the contents of the textfile are loaded in starting at the 0th index instead of the first. 
+
+## Loading The Program Into Memory
+
+In order to load the text file into memory, type load:"textfilepath.txt". The quotes around the path to the text file are very important, as that is how the program determines where to start and stop reading the path. In the example I showed above relative pathing was used, meaning this would only work if the executable file was in the same directory (folder) as the text file being loaded into memory. In order to load a text file that is not in the same directory as the executable, simply include the full path to it, which looks something like this on windows: "C:\Users\name\rest of path". On windows you can also right click on a file and select "copy as path" in order to quickly get the full path to the file. 
+
+## Loading Types
+
+The default loading type is as binary, which means if you only select which file to load into memory, it will interpret the file's contents as binary (the 32 1s and 0s the programmer wrote out in order to specify the instruction, registers, memory, etc). However, the program currently supports interpreting files and binary or as hexadecimal. This can be specified using the command readas:"binary" or readas:"hexadecimal". This allows for the possibility of writing programs in hexadecimal if that is desired, although binary is all I will cover in this wiki. 
