@@ -9,6 +9,10 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 | Opcode | Instruction Layout                                         | Meaning/Notes                                  |
 | ------ | ---------------------------------------------------------- | ---------------------------------------------- |
 | 00000  | opcode, remaining bits undefined                           | Halts the execution of the program             |
-| 00001  | opcode, register, address                                  | Move value at predefined register into address |
+| 00001  | opcode, register1, register2, remaining bits are undefined | Move value at address contained in register2 into register1 |
 | 00010  | opcode, register1, register2, remaining bits are undefined | register1 = register1 + register2              |
-| 00011  | opcode, register1, register2, remaining bits are undefined | Compares register1 to register2 and sets CPU flags accordingly (these flags are inaccessible to the programmer |
+| 00011  | opcode, register1, register2, remaining bits are undefined | Compares register1 to register2 and sets CPU flags accordingly (these flags are inaccessible to the programmer) |
+| 00100  | opcode, condition (5 bits), register, remainings undefined | jumps to the address stored in the specified register if the specified condition is met |
+| 00101  | opcode, register1, register2, remaining bits are undefined | register1 = register1 - register2              |
+| 00110  | opcode, push = 0 and pop = 1 (1 bit), register, remaining bits are undefined | see how the stack works on this CPU emulator |
+| 00111  | opcode, register1, register2                               | Store
