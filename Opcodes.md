@@ -6,6 +6,8 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 
 **Memory Address: 22 bits**
 
+**When an instruction includes two registers, the same register can be used in both places if that is desired, such as adding a register to itself**
+
 | Opcode | Instruction Layout                                         | Meaning/Notes                                  |
 | ------ | ---------------------------------------------------------- | ---------------------------------------------- |
 | 00000  | opcode, remaining bits undefined                           | Halts the execution of the program             |
@@ -17,3 +19,13 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 | 00110  | opcode, push = 0 and pop = 1 (1 bit), register, remaining bits are undefined | see how the stack works on this CPU emulator |
 | 00111  | opcode, register1, register2, remaining bits are undefined | Memory address specified by register1 has its value set equal to value in register2 | 
 | 01000  | opcode, register1, register2, remaining bits are undefined | register1 = register1 >> register2 (the value in register1 is bitshifted right by the value in register2, and the result is stored in register1. This is a logical bitshift right, meaning the left is always filled with 0s) |
+| 01001  | opcode, register1, register2, remaining bits are undefined | register1 = register1 << register2 (the value in register1 is bitshifted left by the value in register2, and the result is stored in register1. The right is always filled with 0s) |
+| 01010  | opcode, register1, register2, remaining bits are undefined | register1 = register1 & register2 (bitwise and with the two registers; the result is stored in register1) |
+| 01011  | opcode, register1, register2, remaining bits are undefined | register1 = register1 ^ register2 (bitwise xor with the two registers; the result is stored in register1) |
+| 01100  | opcode, register1, register2, remaining bits are undefined | register1 = register1 | register2 (bitwise or with the two registers; the result is stored in register1) |
+| 01101  | opcode, register1, register2, remaining bits are undefined | register1 = ~ register2 (bitwise not with the two registers; the result is stored in register1) |
+| 01110  | opcode, register1, register2, remaining bits are undefined | register1 = register2 (value in register1 is set equal to value in register2) |
+| 10000  | opcode, register1, register2, remaining bits are undefined | register1 = register1 * register2 |
+| 10001  | opcode, register1, register2, remaining bits are undefined | register1 = register1 / register2 |
+| 10010  | opcode, register, remaining bits are undefined             | The value of rip (instruction pointer) is pushed onto the stack as the return address, and the program jumps to the specified address contained in the register. This instruction is used for calling functions |
+| 10011  | opcode, register, (constant value known at the time of programming, 22 bits) | Sets the specified register equal to the specified constant value that is known at the time of programming |
