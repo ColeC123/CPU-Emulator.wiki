@@ -1,4 +1,4 @@
-The Opcodes, like the registers, are 5 bits long, and they describe the operation to be performed by the CPU emulator. Refer to the table below for more specific information. The opcode is always the first 5 bits of the instruction. Addresses are 22 bits long. 
+The Opcodes, like the registers, are 5 bits long, and they describe the operation to be performed by the CPU emulator. Refer to the table below for more specific information. The opcode is always the first 5 bits of the instruction. Addresses are 22 bits long. Memory operations follow the order destination then source, which is based on intel syntax.
 
 **Opcodes: 5 bits**
 
