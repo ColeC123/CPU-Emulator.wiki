@@ -10,7 +10,7 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 
 | Opcode | Instruction Layout                                         | Meaning/Notes                                  |
 | ------ | ---------------------------------------------------------- | ---------------------------------------------- |
-| 00000  | opcode, remaining bits undefined                           | Halts the execution of the program             |
+| 00000  | opcode, remaining bits are undefined                       | Halts the execution of the program             |
 | 00001  | opcode, register1, register2, remaining bits are undefined | Move value at address contained in register2 into register1 |
 | 00010  | opcode, register1, register2, remaining bits are undefined | register1 = register1 + register2              |
 | 00011  | opcode, register1, register2, remaining bits are undefined | Compares register1 to register2 and sets CPU flags accordingly (these flags are inaccessible to the programmer) |
@@ -29,3 +29,5 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 | 10001  | opcode, register1, register2, remaining bits are undefined | register1 = register1 / register2 |
 | 10010  | opcode, register, remaining bits are undefined             | The value of rip (instruction pointer) is pushed onto the stack as the return address, and the program jumps to the specified address contained in the register. This instruction is used for calling functions |
 | 10011  | opcode, register, (constant value known at the time of programming, 22 bits) | Sets the specified register equal to the specified constant value that is known at the time of programming |
+
+**Unconditional jump can be achieved by setting the rip (instruction pointer) register equal to the desired memory address**
