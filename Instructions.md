@@ -1,9 +1,9 @@
 Registers have an associated binary number with them, and they are 5 bits long. Their associated numbers are used as an index in an array in the actual code implementation of the CPU emulator. This enables efficient modification of the registers. Below are the available registers to be accessed.
 
-| register | binary value | Typical Use or Purpose                                                                                |
-| -------  | ------------ | ----------------------------------------------------------------------------------------------------- |
-| rax      | 00000        | accumulator register: used for storing intermediate results of arithmetic and logical operations      |
-| rbx      | 00001        |
+| register | binary value | Typical Use or Purpose                                                                                                     |
+| -------  | ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| rax      | 00000        | accumulator register: used for storing intermediate results of arithmetic and logical operations                           |
+| rbx      | 00001        | base register: stores base location of the stack in memory. Data pushed on stack can be accessed relative to this position |
 | rcx      | 00010        |
 | rdx      | 00011        |
 | rsi      | 00100        |
