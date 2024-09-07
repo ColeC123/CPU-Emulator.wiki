@@ -1,5 +1,25 @@
 Registers have an associated binary number with them, and they are 5 bits long. Their associated numbers are used as an index in an array in the actual code implementation of the CPU emulator. This enables efficient modification of the registers. Below are the available registers to be accessed.
 
+| register | binary value |
+| -------  | ------------ |
+| rax      | 00000        |
+| rbx      | 00001        |
+| rcx      | 00010        |
+| rdx      | 00011        |
+| rsi      | 00100        |
+| rdi      | 00101        |
+| rbp      | 00110        |
+| rsp      | 00111        |
+| r1       | 01000        |
+| r2       | 01001        |
+| r3       | 01010        |
+| r4       | 01011        |
+| r5       | 01100        |
+| r6       | 01101        |
+| r7       | 01110        |
+| r8       | 01111        |
+| rip      | 10000        |
+
 *Note: The following register purposes are conventions based on real computers. They have predefined
 purposes, but can in general be used with any of the operations pertaining to the registers.
 
@@ -38,23 +58,3 @@ r7 = 01110
 r8 = 01111
 
 rip = 10000 = instruction pointer (stores the next instruction to be executed. Can also be used for relative addressing. Should not be modified directly)
-
-| register | binary value |
-| -------  | ------------ |
-| rax      | 00000        |
-| rbx      | 00001        |
-| rcx      | 00010        |
-| rdx      | 00011        |
-| rsi      | 00100        |
-| rdi      | 00101        |
-| rbp      | 00110        |
-| rsp      | 00111        |
-| r1       | 01000        |
-| r2       | 01001        |
-| r3       | 01010        |
-| r4       | 01011        |
-| r5       | 01100        |
-| r6       | 01101        |
-| r7       | 01110        |
-| r8       | 01111        |
-| rip      | 10000        |
