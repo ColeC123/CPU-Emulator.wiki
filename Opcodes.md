@@ -6,5 +6,9 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 
 **Memory Address: 22 bits**
 
-| Opcode | Instruction Layout | Meaning/Notes |
-| ------ | ------------------ | ------------- |
+| Opcode | Instruction Layout               | Meaning/Notes                                  |
+| ------ | -------------------------------- | ---------------------------------------------- |
+| 00000  | opcode, remaining bits undefined | Halts the execution of the program             |
+| ------ | -------------------------------- | ---------------------------------------------- |
+| 00001  | opcode, register, address        | Move value at predefined register into address |
+| ------ | -------------------------------- | ---------------------------------------------- |
