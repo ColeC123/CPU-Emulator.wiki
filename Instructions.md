@@ -40,6 +40,7 @@ r8 = 01111
 rip = 10000 = instruction pointer (stores the next instruction to be executed. Can also be used for relative addressing. Should not be modified directly)
 
 | register | binary value |
+|          |              |
 | rax      | 00000        |
 | rbx      | 00001        |
 | rcx      | 00010        |
