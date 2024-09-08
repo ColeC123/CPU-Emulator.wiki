@@ -1,10 +1,10 @@
-The Opcodes, like the registers, are 5 bits long, and they describe the operation to be performed by the CPU emulator. Refer to the table below for more specific information. The opcode is always the first 5 bits of the instruction. Addresses are 22 bits long. Memory operations follow the order destination then source, which is based on intel syntax.
+The Opcodes, like the registers, are 5 bits long, and they describe the operation to be performed by the CPU emulator. Refer to the table below for more specific information. The opcode is always the first 5 bits of the instruction. Memory operations follow the order destination then source, which is based on intel syntax.
 
 **Opcodes: 5 bits**
 
 **Registers: 5 bits**
 
-**Memory Addresses: 22 bits**
+**The maximum memory location that can be accessed is 2^29 - 1 (536870911). This limit was set so that the program takes up approximately 2GB of RAM, which should allow it to feasibly run on most modern machines, while also allowing it have a large amount of memory.**
 
 **When an instruction includes two registers, the same register can be used in both places if that is desired, such as adding a register to itself**
 
