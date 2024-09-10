@@ -1,6 +1,10 @@
 ## Simulating How a Real Processor Handles Input
 
-Most modern processors use hardware interrupts in order to handle keyboard input, in which a key press generates an interrupt that suspends the execution of the current process, and gives control to the user defined program that specifies what to do when such an interrupt occurs (the driver). Note that driver makes sure to save state of the registers the the interrupt program will use so that control can be returned to the original program successfully. 
+Most modern processors use hardware interrupts in order to handle keyboard input, in which a key press generates an interrupt that suspends the execution of the current process, and gives control to the user defined program that specifies what to do when such an interrupt occurs (the driver). Note that driver makes sure to save state of the registers the the interrupt program will use so that control can be returned to the original program successfully.
+
+## TL;DR
+
+The emulator has a reserved portion in memory for containing the addresses you specify to jump to when an interrupt occurs, and this portion of the memory is known as the interrupt vector. It is also up to you to write the code for what to do when the specified interrupt occurs. For the input interrupt, one address above whatever your specify to be the starting point of the input interrupt handler will contain the return address to the suspended program, and one above the address of the return address will contain the keypress information. It is a good idea to keep interrupt handlers as short as possible, and also to store rbp and rsp in the two addresses above the keypress information if you plan on using the stack in your interrupt handler.
 
 ## Interrupt Implementation for this Emulator
 
