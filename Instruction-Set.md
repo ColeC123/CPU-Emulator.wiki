@@ -4,6 +4,8 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 
 **Registers: 5 bits**
 
+**There are 2^32 disk addresses, since that is the maximum possible number of permutations for a 32 bit integer**
+
 **The maximum memory location that can be accessed is 2^29 - 1 (536870911). This limit was set so that the program takes up approximately 2GB of RAM, which should allow it to feasibly run on most modern machines, while also allowing it have a large amount of memory.**
 
 **When an instruction includes two registers, the same register can be used in both places if that is desired, such as adding a register to itself**
@@ -31,3 +33,5 @@ The Opcodes, like the registers, are 5 bits long, and they describe the operatio
 | 10001  | opcode, register1, register2, remaining bits are undefined | register1 = register1 / register2 |
 | 10010  | opcode, register, remaining bits are undefined             | The value of rip (instruction pointer) is pushed onto the stack as the return address, and the program jumps to the specified address contained in the register. This instruction is used for calling functions |
 | 10011  | opcode, register, (constant value known at the time of programming, 22 bits) | Sets the specified register equal to the specified constant value that is known at the time of programming |
+| 10100  | opcode, register1, register2, remaining bits are undefined | load value at disk address contained in register2 into register1 |
+| 10101  | opcode, register1, register2, remaining bits are undefined | store value contained in register2 at disk address contained in register1 |
